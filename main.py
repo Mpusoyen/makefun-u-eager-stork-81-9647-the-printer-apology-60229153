@@ -1,12 +1,12 @@
-"""Printer apology entry for make.fun.
+"""A printer's apology, written as a make.fun entry.
 
-The program produces a single file, entry.txt, containing one apology
-line about a report that was eaten and the blank pages printed in
-return. Nothing is read from stdin and no arguments are needed; the
-only input is the MAKEFUN_OUTPUT_DIR environment variable, which
-defaults to /output when it is not set. Only the standard library
-is used, and the file is written without a trailing newline so the
-character count stays exactly as the competition expects.
+This script writes exactly one line to entry.txt: an apology for a
+report eaten three minutes before a meeting, plus an offer of 47
+blank pages printed as compensation and a request to refill tray 2.
+It reads nothing from stdin and takes no arguments; the destination
+comes from MAKEFUN_OUTPUT_DIR (falling back to /output), and the
+file is written with no trailing newline so its length stays at
+117 characters. Only the standard library is used.
 """
 
 import os
@@ -20,7 +20,7 @@ APOLOGY = (
 )
 
 
-def output_path() -> str:
+def entry_file_path() -> str:
     """Return the full path of entry.txt inside the output directory."""
     directory = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(directory, exist_ok=True)
@@ -36,7 +36,7 @@ def write_apology(path: str) -> int:
 
 
 def run() -> int:
-    path = output_path()
+    path = entry_file_path()
     written = write_apology(path)
     if written != len(APOLOGY):
         raise RuntimeError(f"expected {len(APOLOGY)} chars, wrote {written}")
